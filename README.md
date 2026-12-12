@@ -44,12 +44,46 @@ container limit.
 Requirements: Linux, Docker 24+, root, and `e2fsprogs` + `util-linux` for the
 loop quota (`mkfs.ext4`, `losetup`, `resize2fs`, `e2fsck`).
 
+### From the apt repository (Debian, Ubuntu)
+
+Install Docker Engine from [Docker's apt repository](https://docs.docker.com/engine/install/)
+first; the package depends on `docker-ce`. Then add the MythicalSystems
+repository, the same one FeatherWings uses:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl gnupg
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://apt.mythicalsystems.org/repository/keys/public.gpg \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/mythicalsystems.gpg
+sudo chmod a+r /etc/apt/keyrings/mythicalsystems.gpg
+ARCH="$(dpkg --print-architecture)"
+echo "deb [arch=${ARCH} signed-by=/etc/apt/keyrings/mythicalsystems.gpg] https://apt.mythicalsystems.org/repository/MythicalSystems/ stable main" \
+  | sudo tee /etc/apt/sources.list.d/mythicalsystems.list
+sudo apt-get update
+sudo apt-get install -y feathernest       # stable releases
+# or: sudo apt-get install -y feathernest-dev   # build of every commit on main
+```
+
+The two packages replace each other, so switching channels is one
+`apt-get install`. Then configure and start the agent:
+
+```sh
+sudo feathernest configure --public-host db.example.com
+sudo systemctl enable --now feathernest
+```
+
+### From source
+
 ```sh
 make build
 sudo make install
 sudo feathernest configure --public-host db.example.com
 sudo systemctl enable --now feathernest
 ```
+
+`make deb` builds the `.deb` packages into `dist/` (needs
+[nfpm](https://nfpm.goreleaser.com/install/)).
 
 `configure` writes `/etc/feathernest/config.yml` with a random token. See
 [`config.example.yml`](config.example.yml) for every option. A container image

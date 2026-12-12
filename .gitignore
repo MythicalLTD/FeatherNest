@@ -3,3 +3,5 @@
 /config.yml
 *.test
 *.out
+/dist/
+/packaging/changelog.yaml

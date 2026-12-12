@@ -1,0 +1,64 @@
+name: "${NFPM_NAME}"
+arch: "${NFPM_ARCH}"
+platform: linux
+version: "${NFPM_VERSION}"
+section: admin
+priority: optional
+maintainer: MythicalSystems <support@mythicalsystems.org>
+vendor: MythicalSystems
+description: |-
+  Dedicated, isolated database instances for FeatherPanel servers.
+   FeatherNest runs one Docker container per server database (MariaDB, MySQL,
+   PostgreSQL, Redis, MongoDB) with its own CPU, memory and disk limits, and
+   exposes an HTTP API that FeatherPanel uses to create, back up, restore and
+   remove them. Includes systemd integration for production deployments.
+homepage: https://github.com/mythicalltd/feathernest
+license: MIT
+changelog: packaging/changelog.yaml
+depends:
+  - docker-ce
+  - systemd
+  - ca-certificates
+  - e2fsprogs
+  - mount
+recommends:
+  - curl
+conflicts:
+  - "${NFPM_CONFLICT}"
+replaces:
+  - "${NFPM_CONFLICT}"
+provides:
+  - feathernest-daemon
+
+deb:
+  fields:
+    Bugs: https://github.com/mythicalltd/feathernest/issues
+    Vcs-Browser: https://github.com/mythicalltd/feathernest
+    Vcs-Git: https://github.com/mythicalltd/feathernest.git
+
+contents:
+  - src: dist/feathernest
+    dst: /usr/local/bin/feathernest
+    file_info:
+      mode: 0755
+  - src: packaging/feathernest.service
+    dst: /lib/systemd/system/feathernest.service
+    file_info:
+      mode: 0644
+  - src: config.example.yml
+    dst: /usr/share/doc/feathernest/config.example.yml
+    file_info:
+      mode: 0644
+  - src: packaging/copyright
+    dst: /usr/share/doc/feathernest/copyright
+    file_info:
+      mode: 0644
+  - src: packaging/README.Debian
+    dst: /usr/share/doc/feathernest/README.Debian
+    file_info:
+      mode: 0644
+
+scripts:
+  preinstall: packaging/preinstall.sh
+  postinstall: packaging/postinstall.sh
+  preremove: packaging/preremove.sh
