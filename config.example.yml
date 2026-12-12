@@ -1,0 +1,88 @@
+debug: false
+uuid: ""
+token_id: changeme
+token: CHANGE_ME_TO_A_LONG_RANDOM_SECRET
+api:
+    host: 0.0.0.0
+    port: 8090
+    ssl:
+        enabled: false
+        cert: ""
+        key: ""
+    trusted_ips: []
+    max_body_mb: 10240
+docker:
+    socket: unix:///var/run/docker.sock
+    network: feathernest0
+    private_network: ""
+    container_prefix: feathernest-
+    pull_on_create: false
+ports:
+    bind_address: 0.0.0.0
+    public_host: ""
+    start: 33000
+    end: 33999
+system:
+    data: /var/lib/feathernest
+    volumes: /var/lib/feathernest/volumes
+    backups: /var/lib/feathernest/backups
+    logs: /var/log/feathernest
+    quota_mode: loop
+    quota_check_interval: 60
+limits:
+    default:
+        cpu: 100
+        memory: 512
+        disk: 2048
+        pids: 512
+    max:
+        cpu: 0
+        memory: 0
+        disk: 0
+        pids: 0
+    max_instances: 0
+engines:
+    mariadb:
+        enabled: true
+        image: mariadb:11.8
+        allowed:
+            - mariadb:11.4
+            - mariadb:10.11
+    mongodb:
+        enabled: true
+        image: mongo:8.0
+        allowed:
+            - mongo:7.0
+    mysql:
+        enabled: true
+        image: mysql:8.4
+        allowed:
+            - mysql:8.0
+    postgres:
+        enabled: true
+        image: postgres:17-alpine
+        allowed:
+            - postgres:16-alpine
+            - postgres:15-alpine
+    redis:
+        enabled: true
+        image: redis:7.4-alpine
+        allowed:
+            - redis:7.2-alpine
+backups:
+    keep: 10
+    compression_level: 6
+    s3:
+        enabled: false
+        endpoint: ""
+        region: ""
+        bucket: ""
+        prefix: ""
+        access_key: ""
+        secret_key: ""
+        use_ssl: false
+        keep_local: false
+metrics:
+    enabled: true
+    require_auth: true
+    interval: 15

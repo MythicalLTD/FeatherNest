@@ -1,0 +1,15 @@
+# FeatherNest talks to the host's Docker daemon and loop-mounts one ext4 image
+# per instance, so it needs privileged mode and the same data path inside and
+# outside the container (Docker bind-mounts the instance data from the host).
+services:
+  feathernest:
+    image: ghcr.io/mythicalltd/feathernest:latest
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/feathernest:/etc/feathernest
+      - /var/lib/feathernest:/var/lib/feathernest:rshared
+      - /var/log/feathernest:/var/log/feathernest
+      - /dev:/dev

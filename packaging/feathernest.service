@@ -1,0 +1,23 @@
+[Unit]
+Description=FeatherNest database instance agent
+Documentation=https://github.com/MythicalLTD/FeatherNest
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+PartOf=docker.service
+ConditionPathExists=/etc/feathernest/config.yml
+
+[Service]
+User=root
+WorkingDirectory=/etc/feathernest
+LimitNOFILE=65536
+ExecStart=/usr/local/bin/feathernest --config /etc/feathernest/config.yml
+Restart=on-failure
+RestartSec=5s
+StartLimitInterval=180
+StartLimitBurst=30
+# Volumes are loop-mounted ext4 images; give the agent time to unmount cleanly.
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

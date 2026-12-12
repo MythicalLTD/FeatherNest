@@ -1,0 +1,5 @@
+/build/
+/feathernest
+/config.yml
+*.test
+*.out
